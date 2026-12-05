@@ -176,7 +176,7 @@
     <!-- ==================== 畫面一：條件篩選與開局設定 ==================== -->
     <section id="setupScreen" class="space-y-4 fade-slide-up">
 
-      <!-- 步驟 1：選擇湯底尺度（清湯 / 紅湯 / 黑湯 —— 不顯示括號解釋） -->
+      <!-- 步驟 1：選擇湯底尺度（清湯 / 紅湯 / 黑湯） -->
       <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -207,7 +207,7 @@
         </div>
       </div>
 
-      <!-- 步驟 2：選擇世界觀設定（本格 / 變格 —— 不顯示括號解釋） -->
+      <!-- 步驟 2：選擇世界觀設定（本格 / 變格） -->
       <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -231,7 +231,7 @@
         </div>
       </div>
 
-      <!-- 步驟 3：選擇難度等級（BB級 / 小難 / 中難 / 大難 / 特難 / 隨機混合） -->
+      <!-- 步驟 3：選擇難度等級（經典題 / 難 / 大難 / 特難 / 盲盒奇案） -->
       <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -242,28 +242,24 @@
         </div>
 
         <div class="grid grid-cols-3 gap-2">
-          <button onclick="selectDifficulty('bb')" id="diff-bb"
+          <button onclick="selectDifficulty('classic')" id="diff-classic"
                   class="diff-btn py-2.5 px-2 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-xs sm:text-sm transition">
-            <span data-i18n="diffBB">BB級</span>
-          </button>
-          <button onclick="selectDifficulty('easy')" id="diff-easy"
-                  class="diff-btn py-2.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition">
-            <span data-i18n="diffEasy">小難</span>
-          </button>
-          <button onclick="selectDifficulty('medium')" id="diff-medium"
-                  class="diff-btn py-2.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition">
-            <span data-i18n="diffMedium">中難</span>
+            <span data-i18n="diffClassic">經典題</span>
           </button>
           <button onclick="selectDifficulty('hard')" id="diff-hard"
                   class="diff-btn py-2.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition">
-            <span data-i18n="diffHard">大難</span>
+            <span data-i18n="diffHard">難</span>
+          </button>
+          <button onclick="selectDifficulty('bigHard')" id="diff-bigHard"
+                  class="diff-btn py-2.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition">
+            <span data-i18n="diffBigHard">大難</span>
           </button>
           <button onclick="selectDifficulty('extreme')" id="diff-extreme"
                   class="diff-btn py-2.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition">
             <span data-i18n="diffExtreme">特難</span>
           </button>
           <button onclick="selectDifficulty('mystery')" id="diff-mystery"
-                  class="diff-btn py-2.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition">
+                  class="diff-btn col-span-2 py-2.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition">
             <span data-i18n="diffMystery">盲盒奇案</span>
           </button>
         </div>
@@ -286,7 +282,7 @@
         <div class="flex flex-wrap items-center gap-1.5">
           <span id="badgeBroth" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold/20 text-gold-light border border-gold/40">清湯</span>
           <span id="badgeGenre" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">本格</span>
-          <span id="badgeDiff" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">BB級</span>
+          <span id="badgeDiff" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">經典題</span>
         </div>
         <button onclick="backToSetup()" class="text-xs text-gold-light/85 hover:text-gold underline underline-offset-4 shrink-0" data-i18n="changeFilterBtn">
           更換條件
@@ -417,7 +413,7 @@
         </p>
       </div>
 
-      <!-- 二、湯底尺度分類（此處完整顯示括號內容） -->
+      <!-- 二、湯底尺度分類 -->
       <div class="space-y-2.5">
         <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideBrothHeading">二、湯底尺度分類</h3>
         <div class="space-y-2 text-xs sm:text-sm">
@@ -442,7 +438,7 @@
         </div>
       </div>
 
-      <!-- 三、推理類型設定（此處完整顯示括號內容） -->
+      <!-- 三、推理類型設定 -->
       <div class="space-y-2.5">
         <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideGenreHeading">三、推理類型設定</h3>
         <div class="space-y-2 text-xs sm:text-sm">
@@ -465,7 +461,7 @@
       <div class="space-y-1.5">
         <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideDiffHeading">四、難度分級</h3>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="guideDiffDesc">
-          設有「BB級、小難、中難、大難、特難」及「盲盒奇案」六大難度檔位，可自由搭配不同尺度與推理類型開局。
+          設有「經典題、難、大難、特難」及「盲盒奇案」五大難度檔位，可自由搭配不同尺度與推理類型開局。
         </p>
       </div>
 
@@ -480,7 +476,7 @@
     <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
   </footer>
 
-  <!-- ==================== 核心邏輯與 36 種組合題庫引擎 ==================== -->
+  <!-- ==================== 核心邏輯與 30 種組合題庫引擎 ==================== -->
   <script>
     // 1. 路徑顯示處理
     (function initRouteDisplay() {
@@ -489,12 +485,12 @@
       badge.textContent = (path && path.includes('aquaparty06')) ? path : '/aquaparty06';
     })();
 
-    // 2. 全域狀態（3 尺度 × 2 類型 × 6 難度檔位 = 36 種組合，每種 100 題）
+    // 2. 全域狀態（3 尺度 × 2 類型 × 5 難度檔位 = 30 種組合，每種 100 題）
     const state = {
       lang: 'tc', // 'tc' | 'sc' | 'en'
       broth: 'clear', // 'clear' | 'red' | 'black'
       genre: 'orthodox', // 'orthodox' | 'unorthodox'
-      difficulty: 'bb', // 'bb' | 'easy' | 'medium' | 'hard' | 'extreme' | 'mystery'
+      difficulty: 'classic', // 'classic' | 'hard' | 'bigHard' | 'extreme' | 'mystery'
       bottomVisible: false,
       questionCount: 0,
       currentStoryIndex: 0,
@@ -517,10 +513,9 @@
         genreOrthodox: '本格',
         genreUnorthodox: '變格',
         step3Title: '選擇難度等級',
-        diffBB: 'BB級',
-        diffEasy: '小難',
-        diffMedium: '中難',
-        diffHard: '大難',
+        diffClassic: '經典題',
+        diffHard: '難',
+        diffBigHard: '大難',
         diffExtreme: '特難',
         diffMystery: '盲盒奇案',
         startBtn: '開始熬湯 • 抽取奇案',
@@ -555,7 +550,7 @@
         guideUnorthodoxTitle: '變格',
         guideUnorthodoxDesc: '包含鬼魂、超能力、詛咒或其他超自然／奇幻要素。',
         guideDiffHeading: '四、難度分級',
-        guideDiffDesc: '設有「BB級、小難、中難、大難、特難」及「盲盒奇案」六大難度檔位，可自由搭配不同尺度與推理類型開局。',
+        guideDiffDesc: '設有「經典題、難、大難、特難」及「盲盒奇案」五大難度檔位，可自由搭配不同尺度與推理類型開局。',
         guideCloseBtn: '明白，開始推理'
       },
       sc: {
@@ -572,10 +567,9 @@
         genreOrthodox: '本格',
         genreUnorthodox: '变格',
         step3Title: '选择难度等级',
-        diffBB: 'BB级',
-        diffEasy: '小难',
-        diffMedium: '中难',
-        diffHard: '大难',
+        diffClassic: '经典题',
+        diffHard: '难',
+        diffBigHard: '大难',
         diffExtreme: '特难',
         diffMystery: '盲盒奇案',
         startBtn: '开始熬汤 • 抽取奇案',
@@ -610,7 +604,7 @@
         guideUnorthodoxTitle: '变格',
         guideUnorthodoxDesc: '包含鬼魂、超能力、诅咒或其他超自然／奇幻要素。',
         guideDiffHeading: '四、难度分级',
-        guideDiffDesc: '设有「BB级、小难、中难、大难、特难」及「盲盒奇案」六大难度档位，可自由搭配不同尺度与推理类型开局。',
+        guideDiffDesc: '设有「经典题、难、大难、特难」及「盲盒奇案」五大难度档位，可自由搭配不同尺度与推理类型开局。',
         guideCloseBtn: '明白，开始推理'
       },
       en: {
@@ -627,10 +621,9 @@
         genreOrthodox: 'Orthodox',
         genreUnorthodox: 'Unorthodox',
         step3Title: 'Select Difficulty',
-        diffBB: 'BB Level',
-        diffEasy: 'Mild',
-        diffMedium: 'Medium',
+        diffClassic: 'Classic',
         diffHard: 'Hard',
+        diffBigHard: 'Very Hard',
         diffExtreme: 'Extreme',
         diffMystery: 'Mystery Box',
         startBtn: 'Brew Soup • Draw Case',
@@ -665,7 +658,7 @@
         guideUnorthodoxTitle: 'Unorthodox (變格)',
         guideUnorthodoxDesc: 'Includes ghosts, superpowers, curses, or other supernatural/fantasy elements.',
         guideDiffHeading: '4. Difficulty Tiers',
-        guideDiffDesc: 'Includes BB Level, Mild, Medium, Hard, Extreme, and Mystery Box tiers across all soup styles.',
+        guideDiffDesc: 'Includes Classic, Hard, Very Hard, Extreme, and Mystery Box tiers across all soup styles.',
         guideCloseBtn: 'Got It, Let’s Play'
       }
     };
@@ -761,12 +754,13 @@
     function selectDifficulty(val) {
       state.difficulty = val;
       playClickTone(620);
-      ['bb', 'easy', 'medium', 'hard', 'extreme', 'mystery'].forEach(k => {
+      ['classic', 'hard', 'bigHard', 'extreme', 'mystery'].forEach(k => {
         const el = document.getElementById(`diff-${k}`);
+        const extraSpan = k === 'mystery' ? 'col-span-2 ' : '';
         if (k === val) {
-          el.className = 'diff-btn py-2.5 px-2 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-xs sm:text-sm shadow-gold-glow transition';
+          el.className = `diff-btn ${extraSpan}py-2.5 px-2 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-xs sm:text-sm shadow-gold-glow transition`;
         } else {
-          el.className = 'diff-btn py-2.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition';
+          el.className = `diff-btn ${extraSpan}py-2.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition`;
         }
       });
     }
@@ -791,8 +785,11 @@
       const brothMap = { clear: dict.brothClear, red: dict.brothRed, black: dict.brothBlack };
       const genreMap = { orthodox: dict.genreOrthodox, unorthodox: dict.genreUnorthodox };
       const diffMap = {
-        bb: dict.diffBB, easy: dict.diffEasy, medium: dict.diffMedium,
-        hard: dict.diffHard, extreme: dict.diffExtreme, mystery: dict.diffMystery
+        classic: dict.diffClassic,
+        hard: dict.diffHard,
+        bigHard: dict.diffBigHard,
+        extreme: dict.diffExtreme,
+        mystery: dict.diffMystery
       };
       document.getElementById('badgeBroth').textContent = brothMap[state.broth];
       document.getElementById('badgeGenre').textContent = genreMap[state.genre];
@@ -805,7 +802,7 @@
       if (!state.usedMap[comboKey]) state.usedMap[comboKey] = new Set();
 
       const used = state.usedMap[comboKey];
-      if (used.size >= 100) used.clear(); // 該組合 100 題全玩完後自動重置循環
+      if (used.size >= 100) used.clear();
 
       let idx;
       do {
@@ -880,7 +877,7 @@
       playClickTone(440, 0.05);
     }
 
-    // 11. 36 種組合 × 各 100 題（共 3,600 題）多語海龜湯資料庫與情境引擎
+    // 11. 30 種組合 × 各 100 題（共 3,000 題）多語海龜湯資料庫與情境引擎
     const coreStories = {
       clear_orthodox: [
         {
@@ -907,8 +904,8 @@
           tc: {
             title: '《拒絕找零的客人》',
             surface: '一位客人走進中環咖啡店點了一杯 $38 的咖啡，放下一張 $100 紙幣後頭也不回就走，店員卻完全沒有追出去還錢。為什麼？',
-            bottom: '客人是店裡的常客，他事先在線上外賣平台下單並已付款，放下的 $100 是給店員的聖誕小費，或者是之前忘記帶錢包先欠下的咖啡錢。',
-            clue: '提前結帳 / 還清舊賬'
+            bottom: '客人是店裡的常客，他昨天忘記帶錢包先欠下咖啡錢，今天特意放下 $100 把之前的咖啡錢連同今天的一起結清，多出來的當作小費。',
+            clue: '結清舊賬與小費'
           },
           sc: {
             title: '《拒绝找零的客人》',
@@ -921,46 +918,6 @@
             surface: 'A customer orders a $38 coffee, leaves a $100 bill on the counter, and walks out without waiting for change. The barista doesn’t stop him. Why?',
             bottom: 'He had forgotten his wallet the day before and owed the café money; he left the $100 bill to settle his tab plus a holiday tip.',
             clue: 'Settling an unpaid tab'
-          }
-        },
-        {
-          tc: {
-            title: '《永遠打不開的雨傘》',
-            surface: '下著傾盆大雨，阿明手裡明明拿著一把完好無損的雨傘，卻一路淋著雨跑回家，全程沒有打開過。為什麼？',
-            bottom: '因為雨傘是他在市集剛買來準備送給暗戀對象的全新包裝禮物，怕弄濕包裝紙，所以寧願自己淋雨跑回家。',
-            clue: '全新包裝的禮物'
-          },
-          sc: {
-            title: '《永远打不开的雨伞》',
-            surface: '下着倾盆大雨，阿明手里明明拿着一把完好无损的雨伞，却一路淋着雨跑回家，全程没有打开过。为什么？',
-            bottom: '因为雨伞是他刚买来准备送给暗恋对象的全新包装礼物，怕弄湿礼盒包装，所以宁愿自己淋雨跑回家。',
-            clue: '全新包装的礼物'
-          },
-          en: {
-            title: 'The Unopened Umbrella',
-            surface: 'In pouring rain, Ben holds a brand-new, working umbrella yet runs all the way home soaked without opening it. Why?',
-            bottom: 'The umbrella was gift-wrapped for his crush, and he didn’t want to ruin the wrapping paper.',
-            clue: 'Gift-wrapped present'
-          }
-        },
-        {
-          tc: {
-            title: '《只拍背影的攝影師》',
-            surface: '旅遊景點裡，一位攝影師專門替情侶拍照，但他每次都故意只拍兩人的背影，情侶們卻紛紛給他五星好評。為什麼？',
-            bottom: '因為那裡是求婚聖地，攝影師專門捕捉男方在背後偷偷拿出戒指盒準備單膝下跪的驚喜瞬間，從背後拍才能同時拍到戒指和女方的反應。',
-            clue: '背後藏著求婚戒指'
-          },
-          sc: {
-            title: '《只拍背影的摄影师》',
-            surface: '旅游景点里，一位摄影师专门替情侣拍照，但他每次都故意只拍两人的背影，情侣们却纷纷给他五星好评。为什么？',
-            bottom: '因为那里是求婚圣地，摄影师专门捕捉男方在背后偷偷拿出戒指盒准备求婚的惊喜瞬间，从背后拍才能同时拍到戒指和女方的反应。',
-            clue: '背后藏着求婚戒指'
-          },
-          en: {
-            title: 'Back-View Photographer',
-            surface: 'A scenic-spot photographer only shoots couples from behind, yet every couple leaves him glowing five-star reviews. Why?',
-            bottom: 'He specializes in surprise proposal shoots, capturing the hidden ring box behind the partner’s back right before they kneel.',
-            clue: 'Hidden proposal ring'
           }
         }
       ],
@@ -984,26 +941,6 @@
             bottom: 'The cat is a benevolent dream-eater spirit that consumes Mia’s nightmares and stress while she sleeps.',
             clue: 'Dream-eating spirit cat'
           }
-        },
-        {
-          tc: {
-            title: '《倒轉的沙漏》',
-            surface: '阿傑在聖誕市集買了一個古董沙漏，每次他把沙漏倒轉，剛才打翻的熱朱古力就會自動回到杯子裡。但有一天他卻不敢再倒轉了。為什麼？',
-            bottom: '沙漏能讓時間倒流 30 秒，但每次使用都會偷走他未來 1 年的壽命；當他發現自己頭上突然長出白髮時，才驚覺代價。',
-            clue: '時間倒流消耗壽命'
-          },
-          sc: {
-            title: '《倒转的沙漏》',
-            surface: '阿杰在圣诞市集买了一个古董沙漏，每次他把沙漏倒转，刚才打翻的热巧克力就会自动回到杯子里。但有一天他却不敢再倒转了。为什么？',
-            bottom: '沙漏能让时间倒流 30 秒，但每次使用都会偷走他未来 1 年的寿命；当他发现自己头上突然长出白发时，才惊觉代价。',
-            clue: '时间倒流消耗寿命'
-          },
-          en: {
-            title: 'The Reversed Hourglass',
-            surface: 'Whenever Leo flips an antique hourglass, spilled hot cocoa leaps back into his cup. One day he refuses to flip it ever again. Why?',
-            bottom: 'Flipping the hourglass rewinds time by 30 seconds at the cost of one year of his lifespan, which he realized when his hair turned silver.',
-            clue: 'Time rewind costs lifespan'
-          }
         }
       ],
       red_orthodox: [
@@ -1025,26 +962,6 @@
             surface: 'A victim is found in a locked apartment. His last voice message says, "I’m freezing, locking the windows to sleep." Police immediately rule it murder. Why?',
             bottom: 'It was a 32°C heatwave night with a broken AC; the killer spliced an old winter voice recording to fake the time of death.',
             clue: 'Weather contradicts the recording'
-          }
-        },
-        {
-          tc: {
-            title: '《完美不在場證明》',
-            surface: '富商在書房遇害，管家聲稱自己當時正在客廳擦拭古董花瓶，並提供了自己不小心割傷手指流血的照片，照片時間戳記正好是案發時刻。警探卻立刻逮捕了管家。為什麼？',
-            bottom: '照片中管家手上的傷口已經結痂，且背景窗外的摩天輪燈光顏色是昨晚的特別配色，證明照片是提前一晚拍好再修改手機系統時間的。',
-            clue: '傷口結痂與窗外燈光時間不符'
-          },
-          sc: {
-            title: '《完美不在场证明》',
-            surface: '富商在书房遇害，管家声称自己当时正在客厅擦拭古董花瓶，并提供了自己不小心割伤手指流血的照片，照片时间戳正好是案发时刻。警探却立刻逮捕了管家。为什么？',
-            bottom: '照片中管家手上的伤口已经结痂，且背景窗外的摩天轮灯光颜色是昨晚的特别配色，证明照片是提前一晚拍好再修改手机系统时间的。',
-            clue: '窗外灯光配色暴露拍摄日期'
-          },
-          en: {
-            title: 'The Perfect Alibi Photo',
-            surface: 'A butler shows a timestamped selfie of a fresh cut at the exact minute his boss was murdered, yet the detective arrests him immediately. Why?',
-            bottom: 'The Ferris wheel outside the window was lit in the previous night’s special color scheme—he took the photo a day early and changed his phone clock.',
-            clue: 'Background lighting date mismatch'
           }
         }
       ],
@@ -1090,26 +1007,6 @@
             bottom: 'His wife had passed away six months earlier; unable to accept her death, he had been feeding her preserved corpse.',
             clue: 'She died six months ago'
           }
-        },
-        {
-          tc: {
-            title: '《貼心的室友》',
-            surface: '獨居女孩每天出門前都會發現玄關的雨傘自動收好、拖鞋擺得整整齊齊，她一直以為是自己夢遊整理的，直到某天她提前回家，看到床底伸出一隻手。為什麼？',
-            bottom: '一名流浪漢已經偷偷在她床底住了三個月，每天趁她上班時出來吃她的食物、幫她做家務，甚至用她的牙刷。',
-            clue: '床底潛伏的陌生人'
-          },
-          sc: {
-            title: '《贴心的室友》',
-            surface: '独居女孩每天出门前都会发现玄关的雨伞自动收好、拖鞋摆得整整齐齐，她一直以为是自己梦游整理的，直到某天她提前回家，看到床底伸出一只手。为什么？',
-            bottom: '一名陌生人已经偷偷在她床底住了三个月，每天趁她上班时出来吃她的食物、帮她做家务，甚至用她的牙刷。',
-            clue: '床底潜伏的陌生人'
-          },
-          en: {
-            title: 'The Thoughtful Roommate',
-            surface: 'A woman living alone always found her slippers neatly arranged each morning, assuming she sleepwalked—until she came home early and saw a hand under her bed. Why?',
-            bottom: 'A stranger had been secretly living under her bed for months, tidying her apartment while she was at work.',
-            clue: 'Secret squatter under the bed'
-          }
         }
       ],
       black_unorthodox: [
@@ -1136,7 +1033,6 @@
       ]
     };
 
-    // 情境要素矩陣：為 36 種組合（3尺度 × 2類型 × 6難度檔位）各自生成 100 題獨特且邏輯自洽的湯面與湯底
     const soupBuilderData = {
       clear: {
         orthodox: {
@@ -1150,37 +1046,19 @@
               { s: '一名男子盯著手機螢幕突然大笑，隨即把整杯剛買的珍珠奶茶倒進垃圾桶。', b: '他剛收到女友發來的驗孕棒兩條線照片，開心到忘記自己在戒糖，直接把高糖奶茶扔掉並衝去買補品。', c: '喜當爸爸決定戒糖' },
               { s: '一位老伯每天下午都坐在長椅上對著空氣揮手一小時，路人都以為他糊塗了。', b: '老伯是退休指揮家，他戴著隱形藍牙耳機聽交響樂，情不自禁跟著節拍揮動雙手。', c: '戴耳機聽交響樂的指揮家' },
               { s: '女孩在餐廳點了十份一模一樣的牛排，每份只切一小口就買單離開。', b: '她是美食指南的匿名評審員，同時也是這家餐廳新主廚的母親，為了測試兒子每爐火候是否穩定而低調試菜。', c: '匿名試菜的主廚母親' },
-              { s: '兩名陌生人在雨中同時搶同一把共享雨傘，結果兩人不但沒吵架，反而一起大笑著走進同一間餐廳。', b: '他們是網路交友軟體配對成功、約好今晚第一次見面的對象，認出了彼此手機殼上的專屬貼紙。', c: '網戀奔現認出彼此' },
-              { s: '男子在拍賣會上花高價買下一幅畫功極其幼稚的兒童塗鴉，全場富豪都笑他傻。', b: '那幅畫是他二十年前失散的妹妹在孤兒院畫的，畫角落有他們兄妹才知道的秘密暗號。', c: '尋找失散妹妹的暗號' },
-              { s: '店員看到一位顧客連續七天只買一瓶最便宜的礦泉水，第八天店員卻主動送他一份豪華大餐。', b: '顧客其實是這家連鎖餐廳的微服私訪創辦人，他連續七天觀察店員對待低消費客人的態度，滿意後決定提拔他。', c: '創辦人微服私訪考驗' },
-              { s: '一名賽跑選手在終點線前最後一步故意停下來，讓第二名先衝線，全場卻為他起立鼓掌。', b: '第二名在半途為了扶起跌倒的對手而落後，選手得知後決定把冠軍讓給更有體育精神的對方。', c: '致敬對手的體育精神' },
-              { s: '丈夫每年結婚紀念日都會送妻子一束已經枯萎的玫瑰花，妻子卻每次都感動落淚。', b: '他們當年窮困潦倒時，丈夫在花店打烊後撿回被丟棄的玫瑰求婚，枯萎玫瑰象徵兩人同甘共苦的初心。', c: '同甘共苦的定情信物' },
-              { s: '一名魔術師在街頭表演「大變活人」後，自己卻偷偷溜進巷子裡哭了起來。', b: '被他「變走」的助手其實是他的女友，女友在魔術箱裡留下了分手信並趁機離開了。', c: '助手借魔術箱悄悄離開' },
-              { s: '醫生明明診斷出病人完全健康，卻在處方箋上寫了「每天必須陪家人吃晚飯」。', b: '病人是工作狂父親，他的小女兒偷偷塞紙條拜託醫生幫忙勸爸爸回家吃飯。', c: '女兒拜託醫生開的親情處方' }
+              { s: '兩名陌生人在雨中同時搶同一把共享雨傘，結果兩人不但沒吵架，反而一起大笑著走進同一間餐廳。', b: '他們是網路交友軟體配對成功、約好今晚第一次見面的對象，認出了彼此手機殼上的專屬貼紙。', c: '網戀奔現認出彼此' }
             ],
             sc: [
               { s: '一名男子盯着手机屏幕突然大笑，随即把整杯刚买的珍珠奶茶倒进垃圾桶。', b: '他刚收到女友发来的验孕棒两条线照片，开心到忘记自己在戒糖，直接把高糖奶茶扔掉并冲去买补品。', c: '喜当爸爸决定戒糖' },
               { s: '一位老伯每天下午都坐在长椅上对着空气挥手一小时，路人都以为他糊涂了。', b: '老伯是退休指挥家，他戴着隐形蓝牙耳机听交响乐，情不自禁跟着节拍挥动双手。', c: '戴耳机听交响乐的指挥家' },
               { s: '女孩在餐厅点了十份一模一样的牛排，每份只切一小口就买单离开。', b: '她是美食指南的匿名评审员，同时也是这家餐厅新主厨的母亲，为了测试儿子每炉火候是否稳定而低调试菜。', c: '匿名试菜的主厨母亲' },
-              { s: '两名陌生人在雨中同时抢同一把共享雨伞，结果两人不但没吵架，反而一起大笑着走进同一间餐厅。', b: '他们是交友软件配对成功、约好今晚第一次见面的对象，认出了彼此手机壳上的专属贴纸。', c: '网恋奔现认出彼此' },
-              { s: '男子在拍卖会上花高价买下一幅画功极其幼稚的儿童涂鸦，全场富豪都笑他傻。', b: '那幅画是他二十年前失散的妹妹在孤儿院画的，画角落有他们兄妹才知道的秘密暗号。', c: '寻找失散妹妹的暗号' },
-              { s: '店员看到一位顾客连续七天只买一瓶最便宜的矿泉水，第八天店员却主动送他一份豪华大餐。', b: '顾客其实是这家连锁餐厅的微服私访创始人，他连续七天观察店员对待低消费客人的态度，满意后决定提拔他。', c: '创始人微服私访考验' },
-              { s: '一名赛跑选手在终点线前最后一步故意停下来，让第二名先冲线，全场却为他起立鼓掌。', b: '第二名在半途为了扶起跌倒的对手而落后，选手得知后决定把冠军让给更有体育精神的对方。', c: '致敬对手的体育精神' },
-              { s: '丈夫每年结婚纪念日都会送妻子一束已经枯萎的玫瑰花，妻子却每次都感动落泪。', b: '他们当年穷困潦倒时，丈夫在花店打烊后捡回被丢弃的玫瑰求婚，枯萎玫瑰象征两人同甘共苦的初心。', c: '同甘共苦的定情信物' },
-              { s: '一名魔术师在街头表演“大变活人”后，自己却偷偷溜进巷子里哭了起来。', b: '被他“变走”的助手其实是他的女友，女友在魔术箱里留下了分手信并趁机离开了。', c: '助手借魔术箱悄悄离开' },
-              { s: '医生明明诊断出病人完全健康，却在处方笺上写了“每天必须陪家人吃晚饭”。', b: '病人是工作狂父亲，他的小女儿偷偷塞纸条拜托医生帮忙劝爸爸回家吃饭。', c: '女儿拜托医生开的亲情处方' }
+              { s: '两名陌生人在雨中同时抢同一把共享雨伞，结果两人不但没吵架，反而一起大笑着走进同一间餐厅。', b: '他们是交友软件配对成功、约好今晚第一次见面的对象，认出了彼此手机壳上的专属贴纸。', c: '网恋奔现认出彼此' }
             ],
             en: [
               { s: 'A man looks at his phone, bursts out laughing, and immediately pours his brand-new bubble tea into the trash.', b: 'His wife just texted a positive pregnancy test photo; thrilled about becoming a dad, he decided on the spot to quit sugar and get healthy.', c: 'New dad quitting sugar' },
               { s: 'An elderly man waves his arms in the air on a park bench for an hour every afternoon.', b: 'He is a retired orchestra conductor listening to symphonies through tiny wireless earbuds.', c: 'Retired conductor with earbuds' },
               { s: 'A woman orders ten identical steaks at a restaurant, takes one bite from each, and pays the bill.', b: 'She is the head chef’s mother quietly testing whether her son’s kitchen maintains consistent quality.', c: 'Chef’s mother quality-testing' },
-              { s: 'Two strangers grab the same shared umbrella in the rain, burst into laughter, and walk into a café together.', b: 'They were matched on a dating app for a blind date and recognized each other’s custom phone stickers.', c: 'Blind date recognition' },
-              { s: 'A collector pays a fortune at an auction for a child’s crayon doodle.', b: 'It was drawn by his long-lost sister in an orphanage twenty years ago, containing their secret sibling symbol.', c: 'Secret sibling symbol' },
-              { s: 'After a customer buys only a cheap bottle of water for seven days straight, the waiter treats him to a feast on day eight.', b: 'The customer was the restaurant chain’s undercover founder testing staff kindness toward low-spending guests.', c: 'Undercover founder test' },
-              { s: 'A runner stops one step before the finish line to let second place win, earning a standing ovation.', b: 'Second place had lost time earlier helping an injured runner, so the leader yielded the gold medal out of respect.', c: 'Sportsmanship tribute' },
-              { s: 'Every anniversary, a husband gifts his wife dried, wilted roses, and she tears up with joy.', b: 'When they were broke, he proposed with unsold flowers from a closing shop; the wilted roses honor their humble beginnings.', c: 'Symbol of humble beginnings' },
-              { s: 'After a flawless street "vanishing assistant" magic trick, the magician hides in an alley and weeps.', b: 'His assistant was his girlfriend, who left a breakup note inside the trick box and actually walked away.', c: 'Breakup note in magic box' },
-              { s: 'A doctor writes "Must eat dinner with family daily" on a prescription for a completely healthy man.', b: 'The workaholic father’s young daughter slipped the doctor a note asking for help bringing dad home for dinner.', c: 'Daughter’s secret note to doctor' }
+              { s: 'Two strangers grab the same shared umbrella in the rain, burst into laughter, and walk into a café together.', b: 'They were matched on a dating app for a blind date and recognized each other’s custom phone stickers.', c: 'Blind date recognition' }
             ]
           }
         },
@@ -1194,23 +1072,17 @@
             tc: [
               { s: '小女孩把一顆掉了的乳牙放進枕頭下，第二天醒來發現枕頭下多了一張寫著未來考試答案的紙條。', b: '牙仙子因為工作太忙拿錯了信封，把原本要給時間管理局的未來備忘錄塞進了小女孩的枕頭下。', c: '牙仙子拿錯信封' },
               { s: '一名失眠症患者買了一隻會發光的玻璃羊擺設，從此每晚一秒入睡，但房間裡的牆紙卻逐漸變成草原。', b: '這隻玻璃羊是夢境精靈的化身，它把主人的臥室變成了真實的草原夢境，讓主人每晚在草地上安睡。', c: '精靈將臥室化為草原夢境' },
-              { s: '畫家畫了一扇通往海邊的門，結果第二天早上房間地板上全是濕潤的海沙和貝殼。', b: '畫家獲得了「神筆」天賦，他畫出的門在午夜會短暫連通真實的海灘，海浪趁他睡著時涌進了房間。', c: '畫中的門連通真實海灘' },
-              { s: '男子每次說謊，他的影子就會變短一公分；某天他發現自己的影子竟然完全消失了。', b: '他為了保護摯愛撒了一個善意的彌天大謊，影子被他的真心感動，化作隱形守護靈貼身保護他。', c: '善意謊言感動影子化為守護靈' },
-              { s: '一間郵局專門寄信給「十年前的自己」，某天郵差卻收到了一封來自「十年後」的回信。', b: '時空磁場在聖誕夜發生重疊，未來的郵差寄信提醒現在的自己不要錯過今晚遇見的人生伴侶。', c: '未來自己的戀愛提醒信' }
+              { s: '畫家畫了一扇通往海邊的門，結果第二天早上房間地板上全是濕潤的海沙和貝殼。', b: '畫家獲得了「神筆」天賦，他畫出的門在午夜會短暫連通真實的海灘，海浪趁他睡著時涌進了房間。', c: '畫中的門連通真實海灘' }
             ],
             sc: [
               { s: '小女孩把一颗掉了的乳牙放进枕头下，第二天醒来发现枕头下多了一张写着未来考试答案的纸条。', b: '牙仙子因为工作太忙拿错了信封，把原本要给时间管理局的未来备忘录塞进了小女孩的枕头下。', c: '牙仙子拿错信封' },
               { s: '一名失眠症患者买了一只会发光的玻璃羊摆设，从此每晚一秒入睡，但房间里的墙纸却逐渐变成草原。', b: '这只玻璃羊是梦境精灵的化身，它把主人的卧室变成了真实的草原梦境，让主人每晚在草地上安睡。', c: '精灵将卧室化为草原梦境' },
-              { s: '画家画了一扇通往海边的门，结果第二天早上房间地板上全是湿润的海沙和贝壳。', b: '画家获得了“神笔”天赋，他画出的门在午夜会短暂连通真实的海滩，海浪趁他睡着时涌进了房间。', c: '画中的门连通真实海滩' },
-              { s: '男子每次说谎，他的影子就会变短一公分；某天他发现自己的影子竟然完全消失了。', b: '他为了保护挚爱撒了一个善意的弥天大谎，影子被他的真心感动，化作隐形守护灵贴身保护他。', c: '善意谎言感动影子化为守护灵' },
-              { s: '一间邮局专门寄信给“十年前的自己”，某天邮差却收到了一封来自“十年后”的回信。', b: '时空磁场在圣诞夜发生重叠，未来的邮差寄信提醒现在的自己不要错过今晚遇见的人生伴侣。', c: '未来自己的恋爱提醒信' }
+              { s: '画家画了一扇通往海边的门，结果第二天早上房间地板上全是湿润的海沙和贝壳。', b: '画家获得了“神笔”天赋，他画出的门在午夜会短暂连通真实的海滩，海浪趁他睡着时涌进了房间。', c: '画中的门连通真实海滩' }
             ],
             en: [
               { s: 'A girl puts her baby tooth under her pillow and wakes up to find tomorrow’s math test answers instead of a coin.', b: 'An overworked Tooth Fairy mixed up envelopes with the Time Bureau’s courier.', c: 'Tooth Fairy envelope mix-up' },
               { s: 'An insomniac buys a glowing glass sheep; he sleeps instantly every night, while his bedroom wallpaper turns into real grass.', b: 'The glass sheep is a dream spirit transforming his room into a peaceful meadow.', c: 'Dream spirit meadow' },
-              { s: 'An artist paints a door leading to the ocean, and wakes up to wet sand and seashells on his studio floor.', b: 'His enchanted paintbrush briefly opened a portal to a real beach at midnight.', c: 'Enchanted portal painting' },
-              { s: 'A man’s shadow shrinks whenever he lies; one day it vanishes completely, yet he feels happier than ever.', b: 'He told a selfless white lie to protect a loved one, turning his shadow into an invisible guardian angel.', c: 'Guardian angel shadow' },
-              { s: 'A post office that sends letters to the past suddenly receives a reply dated ten years in the future.', b: 'A holiday time-rift allowed his future self to send a note urging him not to miss tonight’s blind date.', c: 'Letter from future self' }
+              { s: 'An artist paints a door leading to the ocean, and wakes up to wet sand and seashells on his studio floor.', b: 'His enchanted paintbrush briefly opened a portal to a real beach at midnight.', c: 'Enchanted portal painting' }
             ]
           }
         }
@@ -1226,32 +1098,17 @@
             tc: [
               { s: '受害者死在密室中，手裡緊握著半張被撕碎的電影票，現場沒有打鬥痕跡，法醫卻在他的咖啡杯底發現了關鍵。', b: '兇手在方糖裡下毒，受害者習慣喝完咖啡再吃杯底未融化的糖，而半張電影票上寫著兇手與他見面的座位號。', c: '毒方糖與電影票座位號' },
               { s: '一名登山客在雪地裡發現同伴凍僵的遺體，遺體旁放著一個滿電的手機，卻沒有任何撥號紀錄。為什麼？', b: '兩人發生爭執後，兇手故意拿走同伴的保暖衣物並將手機調成飛行模式，讓同伴在以為有訊號求救的絕望中凍死。', c: '飛行模式製造求救假象' },
-              { s: '魔術師在舞台上表演「飛刀絕技」時失手刺中助手心臟，警方調查後卻認定是一場蓄意謀殺。為什麼？', b: '魔術師患有嚴重的散光卻故意沒戴隱形眼鏡，且事前把原本鈍頭的道具刀換成了開鋒真刀。', c: '故意摘掉眼鏡並調換真刀' },
-              { s: '富翁在遺囑中宣布把全部財產留給誰最後離開靈堂，結果守靈夜結束時，三名繼承人全部倒在靈堂裡身亡。', b: '三人都想獨吞遺產，各自在對方的茶水裡下了毒，結果誰也沒能活著走出靈堂。', c: '三人互相投毒同歸於盡' },
-              { s: '警方在河邊發現一具溺水身亡的男子，他的口袋裡裝滿了石頭，但警方卻排除了自殺可能。為什麼？', b: '死者是右撇子，但裝滿石頭的都是左側口袋，且石頭上有室內水族箱特有的藍藻，證明是在室內被殺後拋屍。', c: '石頭上的室內水族箱藍藻' },
-              { s: '調酒師為客人調製了一杯加冰威士忌，自己喝了一口沒事，客人喝完十分鐘後卻毒發身亡。為什麼？', b: '毒藥凍在冰塊內部，調酒師剛調好就試喝時冰塊還沒融化，等客人慢慢喝時毒冰融化釋放了毒素。', c: '毒藥藏在冰塊內部' },
-              { s: '一名畫家在畫室身亡，身旁倒著一桶紅色油漆，警方原本以為是意外滑倒，直到看見牆上畫作的簽名。', b: '畫家是左撇子，簽名永遠在左下角，但那幅遺作的簽名卻在右下角，證明是兇手偽造現場後補簽的。', c: '左右手簽名位置矛盾' },
-              { s: '兩名雙胞胎兄弟同時出現在案發現場附近，監視器拍到了兇手背影，警方僅憑一個動作就鎖定了哥哥是真兇。', b: '弟弟習慣用左手拿傘，監視器裡的兇手雖然刻意模仿弟弟穿搭，卻下意識用右手推開了玻璃門。', c: '慣用手細節暴露身份' }
+              { s: '魔術師在舞台上表演「飛刀絕技」時失手刺中助手心臟，警方調查後卻認定是一場蓄意謀殺。為什麼？', b: '魔術師患有嚴重的散光卻故意沒戴隱形眼鏡，且事前把原本鈍頭的道具刀換成了開鋒真刀。', c: '故意摘掉眼鏡並調換真刀' }
             ],
             sc: [
               { s: '受害者死在密室中，手里紧握着半张被撕碎的电影票，现场没有打斗痕迹，法医却在他的咖啡杯底发现了关键。', b: '凶手在方糖里下毒，受害者习惯喝完咖啡再吃杯底未融化的糖，而半张电影票上写着凶手与他见面的座位号。', c: '毒方糖与电影票座位号' },
               { s: '一名登山客在雪地里发现同伴冻僵的遗体，遗体旁放着一个满电的手机，却没有任何拨号记录。为什么？', b: '两人发生争执后，凶手故意拿走同伴的保暖衣物并将手机调成飞行模式，让同伴在以为有信号求救的绝望中冻死。', c: '飞行模式制造求救假象' },
-              { s: '魔术师在舞台上表演“飞刀绝技”时失手刺中助手心脏，警方调查后却认定是一场蓄意谋杀。为什么？', b: '魔术师患有严重的散光却故意没戴隐形眼镜，且事前把原本钝头的道具刀换成了开锋真刀。', c: '故意摘掉眼镜并调换真刀' },
-              { s: '富翁在遗嘱中宣布把全部财产留给谁最后离开灵堂，结果守灵夜结束时，三名继承人全部倒在灵堂里身亡。', b: '三人都想独吞遗产，各自在对方的茶水里下了毒，结果谁也没能活着走出灵堂。', c: '三人互相投毒同归于尽' },
-              { s: '警方在河边发现一具溺水身亡的男子，他的口袋里装满了石头，但警方却排除了自杀可能。为什么？', b: '死者是右撇子，但装满石头的都是左侧口袋，且石头上有室内水族箱特有的蓝藻，证明是在室内被杀后抛尸。', c: '石头上的室内水族箱蓝藻' },
-              { s: '调酒师为客人调制了一杯加冰威士忌，自己喝了一口没事，客人喝完十分钟后却毒发身亡。为什么？', b: '毒药冻在冰块内部，调酒师刚调好就试喝时冰块还没融化，等客人慢慢喝时毒冰融化释放了毒素。', c: '毒药藏在冰块内部' },
-              { s: '一名画家在画室身亡，身旁倒着一桶红色油漆，警方原本以为是意外滑倒，直到看见墙上画作的签名。', b: '画家是左撇子，签名永远在左下角，但那幅遗作的签名却在右下角，证明是凶手伪造现场后补签的。', c: '左右手签名位置矛盾' },
-              { s: '两名双胞胎兄弟同时出现在案发现场附近，监控拍到了凶手背影，警方仅凭一个动作就锁定了哥哥是真凶。', b: '弟弟习惯用左手拿伞，监控里的凶手虽然刻意模仿弟弟穿搭，却下意识用右手推开了玻璃门。', c: '惯用手细节暴露身份' }
+              { s: '魔术师在舞台上表演“飞刀绝技”时失手刺中助手心脏，警方调查后却认定是一场蓄意谋杀。为什么？', b: '魔术师患有严重的散光却故意没戴隐形眼镜，且事前把原本钝头的道具刀换成了开锋真刀。', c: '故意摘掉眼镜并调换真刀' }
             ],
             en: [
               { s: 'A victim is found dead in a locked room clutching half a movie ticket, with no struggle. The coroner finds the clue at the bottom of his coffee cup.', b: 'The poison was inside the sugar cube the victim always ate last, and the ticket stub showed the killer’s seat number.', c: 'Poisoned sugar cube' },
               { s: 'A hiker freezes to death beside a fully charged phone with zero outgoing calls. Why?', b: 'His rival stole his thermal gear and switched his phone to Airplane Mode so he died thinking there was no signal.', c: 'Airplane Mode sabotage' },
-              { s: 'A magician fatally stabs his assistant during a knife-throwing act. Police prove it was premeditated murder. Why?', b: 'He intentionally left out his prescription contacts and swapped the blunt prop blade for a sharpened knife.', c: 'Swapped sharp blade' },
-              { s: 'A billionaire leaves his fortune to whichever heir stays longest at his wake; by morning, all three heirs are dead.', b: 'Each heir secretly poisoned the other two’s drinks to eliminate the competition.', c: 'Mutual poisoning' },
-              { s: 'A drowned man is found in a river with pockets full of stones, yet police rule out suicide immediately. Why?', b: 'The stones were covered in indoor aquarium algae, proving he was drowned at home and dumped in the river.', c: 'Aquarium algae on stones' },
-              { s: 'A bartender sips a whiskey on the rocks safely, yet the customer dies of poison ten minutes later. Why?', b: 'The poison was frozen inside the ice cubes, releasing only after the ice melted.', c: 'Poison frozen in ice' },
-              { s: 'A painter is found dead beside spilled paint; police realize it is murder after checking his final painting’s signature.', b: 'The painter was left-handed and always signed on the bottom left, whereas the killer forged the signature on the bottom right.', c: 'Forged signature corner' },
-              { s: 'CCTV captures the back of a suspect resembling twin brothers; police identify the older twin from one movement.', b: 'The younger twin was left-handed, while the figure on camera pushed the door open instinctively with his right hand.', c: 'Dominant hand giveaway' }
+              { s: 'A magician fatally stabs his assistant during a knife-throwing act. Police prove it was premeditated murder. Why?', b: 'He intentionally left out his prescription contacts and swapped the blunt prop blade for a sharpened knife.', c: 'Swapped sharp blade' }
             ]
           }
         },
@@ -1264,21 +1121,15 @@
           events: {
             tc: [
               { s: '一名偵探買了一支能看見死者最後三秒畫面的懷錶，當他對著剛去世的搭檔按下懷錶時，卻嚇得立刻把錶摔碎。', b: '懷錶畫面裡出現的最後一幕，正是偵探自己舉槍射向搭檔的臉——原來偵探有人格分裂，另一重人格殺了搭檔。', c: '懷錶映出自己的另一重人格' },
-              { s: '女孩在古董店買了一面能預知未來 24 小時災難的銅鏡，每晚她都靠鏡子避開了車禍與墜物，直到第 30 天她卻主動走進了鏡子預示的火災現場。', b: '銅鏡其實是吸食靈魂的魔物，前 29 次故意製造小災難讓她依賴，第 30 天製造假象誘騙她自己走入火海獻祭。', c: '銅鏡製造假象誘騙獻祭' },
-              { s: '男子擁有「聽見別人心中殺意」的超能力，這天他走進一家只有三個人的咖啡廳，卻聽見了四個充滿殺意的聲音。', b: '第四個聲音來自咖啡廳牆上掛著的一幅古董油畫，畫中被封印的惡靈正準備奪舍在場的其中一人。', c: '古董油畫中的惡靈殺意' },
-              { s: '一名作家每晚寫出的懸疑小說情節，第二天都會在現實中一字不差地發生；當他試圖寫「主角平安無事」時，鋼筆卻怎麼也寫不出字。', b: '這支鋼筆是用死神羽毛製成的「命運之筆」，只能記錄即將發生的死亡，無法改寫已經註定的劫數。', c: '死神羽毛製成的命運之筆' }
+              { s: '女孩在古董店買了一面能預知未來 24 小時災難的銅鏡，每晚她都靠鏡子避開了車禍與墜物，直到第 30 天她卻主動走進了鏡子預示的火災現場。', b: '銅鏡其實是吸食靈魂的魔物，前 29 次故意製造小災難讓她依賴，第 30 天製造假象誘騙她自己走入火海獻祭。', c: '銅鏡製造假象誘騙獻祭' }
             ],
             sc: [
               { s: '一名侦探买了一支能看见死者最后三秒画面的怀表，当他对着刚去世的搭档按下怀表时，却吓得立刻把表摔碎。', b: '怀表画面里出现的最后一幕，正是侦探自己举枪射向搭档的脸——原来侦探有人格分裂，另一重人格杀了搭档。', c: '怀表映出自己的另一重人格' },
-              { s: '女孩在古董店买了一面能预知未来 24 小时灾难的铜镜，每晚她都靠镜子避开了车祸与坠物，直到第 30 天她却主动走进了镜子预示的火灾现场。', b: '铜镜其实是吸食灵魂的魔物，前 29 次故意制造小灾难让她依赖，第 30 天制造假象诱骗她自己走入火海献祭。', c: '铜镜制造假象诱骗献祭' },
-              { s: '男子拥有“听见别人心中杀意”的超能力，这天他走进一家只有三个人的咖啡厅，却听见了四个充满杀意的声音。', b: '第四个声音来自咖啡厅墙上挂着的一幅古董油画，画中被封印的恶灵正准备夺舍在场的其中一人。', c: '古董油画中的恶灵杀意' },
-              { s: '一名作家每晚写出的悬疑小说情节，第二天都会在现实中一字不差地发生；当他试图写“主角平安無事”时，钢笔却怎么也写不出字。', b: '这支钢笔是用死神羽毛制成的“命运之笔”，只能记录即将发生的死亡，无法改写已经注定的劫数。', c: '死神羽毛制成的命运之笔' }
+              { s: '女孩在古董店买了一面能预知未来 24 小时灾难的铜镜，每晚她都靠镜子避开了车祸与坠物，直到第 30 天她却主动走进了镜子预示的火灾现场。', b: '铜镜其实是吸食灵魂的魔物，前 29 次故意制造小灾难让她依赖，第 30 天制造假象诱骗她自己走入火海献祭。', c: '铜镜制造假象诱骗献祭' }
             ],
             en: [
               { s: 'A detective uses a pocket watch that shows a victim’s final three seconds on his fallen partner, then smashes the watch in horror.', b: 'The final image showed the detective’s own face pulling the trigger—committed by his hidden split personality.', c: 'Split personality revealed' },
-              { s: 'A woman uses a prophetic mirror to dodge accidents for 29 days, but on day 30 she walks straight into a burning building.', b: 'The cursed mirror fabricated small dangers to earn her trust before luring her into a lethal trap.', c: 'Cursed mirror deception' },
-              { s: 'A telepath who hears murderous thoughts enters a café with three people, yet hears four distinct voices plotting murder.', b: 'The fourth voice came from a spirit trapped inside an antique portrait hanging on the wall.', c: 'Spirit inside the portrait' },
-              { s: 'Everything a novelist writes comes true the next day, yet his pen refuses to write ink whenever he tries to save his protagonist.', b: 'The pen was crafted from a reaper’s quill and can only record inevitable deaths.', c: 'Reaper’s quill pen' }
+              { s: 'A woman uses a prophetic mirror to dodge accidents for 29 days, but on day 30 she walks straight into a burning building.', b: 'The cursed mirror fabricated small dangers to earn her trust before luring her into a lethal trap.', c: 'Cursed mirror deception' }
             ]
           }
         }
@@ -1293,24 +1144,15 @@
           events: {
             tc: [
               { s: '盲人女孩做完眼角膜移植手術重見光明後，第一眼看到一直悉心照顧她的男友，卻尖叫著報了警。為什麼？', b: '男友其實是當年開車撞瞎她並肇事逃逸的兇手，他為了贖罪假裝追求她，而女孩的眼角膜正是男友從另一名無辜受害者身上非法奪取的。', c: '男友是當年肇事者且非法奪取眼角膜' },
-              { s: '一名美食家受邀到隱世廚師家品嚐「世上最鮮美的濃湯」，喝完後他讚不絕口，回家卻在新聞上看到了失蹤多日的美食評論家同行。', b: '那碗濃湯的秘方正是用那位同行熬製的，而廚師邀請他來，是為了挑選下一鍋湯的主材料。', c: '同行為湯底主料，自己成下一個目標' },
-              { s: '新搬進公寓的租客覺得房間牆壁隔音特別好，但每晚睡覺總覺得有人在背後盯著自己；某天裝修工人敲開牆壁，當場嘔吐不止。', b: '前任變態房東在空心牆壁裡留了一個僅容一人站立的狹窄夾層，並在牆紙眼睛位置挖了針孔偷窺，後來房東突發心臟病死在夾層裡一直沒被發現。', c: '前房東死在偷窺夾層牆內' },
-              { s: '母親每天都給體弱多病的女兒吃維他命，女兒的身體卻越來越虛弱，直到護士趁母親不在時把維他命換成普通糖果，女兒竟然奇蹟康復了。', b: '母親患有「代理型孟喬森症候群」，故意長期在維他命裡摻入微量毒藥讓女兒生病，以享受照顧女兒和被眾人稱讚偉大母愛的快感。', c: '母親故意下毒製造照顧假象' },
-              { s: '一對連體嬰在進行分離手術前夕，哥哥在日記寫下「明天我就能擁有完整的人生了」，手術後弟弟卻悲痛欲絕。', b: '兩人共用一顆心臟，只能保住一人；哥哥其實早已暗中買通醫生，打算犧牲弟弟獨活，但最終醫生為了報答弟弟的救命之恩，選擇保住了弟弟。', c: '共用一顆心臟的暗中算計' }
+              { s: '一名美食家受邀到隱世廚師家品嚐「世上最鮮美的濃湯」，喝完後他讚不絕口，回家卻在新聞上看到了失蹤多日的美食評論家同行。', b: '那碗濃湯的秘方正是用那位同行熬製的，而廚師邀請他來，是為了挑選下一鍋湯的主材料。', c: '同行為湯底主料，自己成下一個目標' }
             ],
             sc: [
               { s: '盲人女孩做完眼角膜移植手术重见光明后，第一眼看到一直悉心照顾她的男友，却尖叫着报了警。为什么？', b: '男友其实是当年开车撞瞎她并肇事逃逸的凶手，他为了赎罪假装追求她，而女孩的眼角膜正是男友从另一名无辜受害者身上非法夺取的。', c: '男友是当年肇事者且非法夺取眼角膜' },
-              { s: '一名美食家受邀到隐世厨师家品尝“世上最鲜美的浓汤”，喝完后他赞不绝口，回家却在新闻上看到了失踪多日的美食评论家同行。', b: '那碗浓汤的秘方正是用那位同行熬制的，而厨师邀请他来，是为了挑选下一锅汤的主材料。', c: '同行为汤底主料，自己成下一个目标' },
-              { s: '新搬进公寓的租客觉得房间墙壁隔音特别好，但每晚睡觉总觉得有人在背后盯着自己；某天装修工人敲开墙壁，当场呕吐不止。', b: '前任变态房东在空心墙壁里留了一个仅容一人站立的狭窄夹层，并在墙纸眼睛位置挖了针孔偷窥，后来房东突发心脏病死在夹层里一直没被发现。', c: '前房东死在偷窥夹层墙内' },
-              { s: '母亲每天都给体弱多病的女儿吃维生素，女儿的身体却越来越虚弱，直到护士趁母亲不在时把维生素换成普通糖果，女儿竟然奇迹康复了。', b: '母亲患有“代理型孟乔森综合征”，故意长期在维生素里掺入微量毒药让女儿生病，以享受照顾女儿和被众人称赞伟大母爱的快感。', c: '母亲故意下毒制造照顾假象' },
-              { s: '一对连体婴在进行分离手术前夕，哥哥在日记写下“明天我就能拥有完整的人生了”，手术后弟弟却悲痛欲绝。', b: '两人共用一颗心脏，只能保住一人；哥哥其实早已暗中买通医生，打算牺牲弟弟独活，但最终医生为了报答弟弟的救命之恩，选择保住了弟弟。', c: '共用一颗心脏的暗中算计' }
+              { s: '一名美食家受邀到隐世厨师家品尝“世上最鲜美的浓汤”，喝完后他赞不绝口，回家却在新闻上看到了失踪多日的美食评论家同行。', b: '那碗浓汤的秘方正是用那位同行熬制的，而厨师邀请他来，是为了挑选下一锅汤的主材料。', c: '同行为汤底主料，自己成下一个目标' }
             ],
             en: [
               { s: 'After a corneal transplant restores her sight, a blind woman looks at her devoted boyfriend and immediately calls 911 in terror. Why?', b: 'She recognized his face as the hit-and-run driver who blinded her years ago—and he stole her new corneas from another victim.', c: 'Boyfriend was the hit-and-run driver' },
-              { s: 'A food critic praises a reclusive chef’s "secret broth," only to see a missing rival critic on the evening news.', b: 'The rival critic was the secret ingredient, and the dinner invitation was an audition for the next pot.', c: 'Rival critic was the broth' },
-              { s: 'A tenant feels watched every night in his unusually quiet apartment; when contractors break open the drywall, they flee in horror.', b: 'The previous landlord had built a secret peephole crawlspace inside the wall and died of a heart attack while spying.', c: 'Landlord died inside the peephole wall' },
-              { s: 'A sickly daughter recovers miraculously only after a nurse secretly swaps her mother’s daily vitamins with sugar pills.', b: 'Suffering from Munchausen syndrome by proxy, the mother had been micro-poisoning her own child for sympathy.', c: 'Mother micro-poisoning for sympathy' },
-              { s: 'Before separation surgery, one conjoined twin writes "Tomorrow I live whole," yet the other twin wakes up alone.', b: 'Sharing one heart, the selfish twin bribed the surgeon—not knowing the surgeon owed his life to the kind twin and saved him instead.', c: 'Shared heart betrayal' }
+              { s: 'A food critic praises a reclusive chef’s "secret broth," only to see a missing rival critic on the evening news.', b: 'The rival critic was the secret ingredient, and the dinner invitation was an audition for the next pot.', c: 'Rival critic was the broth' }
             ]
           }
         },
@@ -1323,42 +1165,33 @@
           events: {
             tc: [
               { s: '一名整容醫生擁有「換臉」的禁忌巫術，他替無數富豪換上年輕面孔，但所有客戶在一年後都會在鏡子前活活抓爛自己的臉。', b: '巫術的代價是「原臉主人的怨念會每晚在鏡中取代倒影」，客戶每天照鏡子看到的都是被奪臉者的腐爛面容。', c: '鏡中倒影變成被奪臉者的怨靈' },
-              { s: '男子買了一隻能實現任何願望的「許願猴爪」，他許願讓死去的妻子復活；當門外傳來敲門聲時，他卻用盡全力把門死死頂住。', b: '妻子復活後保留著車禍時的殘缺狀態且失去了理智，正在門外用頭瘋狂撞門想把他拖進棺材裡。', c: '妻子以車禍殘缺狀態復活敲門' },
-              { s: '一間蠟像館的展品逼真到連毛孔都清晰可見，但館長規定每晚閉館後必須給蠟像餵食生肉，否則蠟像就會流出血淚。', b: '所有蠟像都是被黑魔法活生生封入蠟層的活人，他們意識清醒卻無法動彈，只能靠生肉維持百年痛苦的生命。', c: '活人被黑魔法封入蠟像中' },
-              { s: '女孩在夢中總是夢見一個沒有五官的男人向她求救，於是她好心在夢裡把自己的眼睛和嘴巴畫給了對方；第二天醒來，她的臉變成了一片空白。', b: '那個男人是專門在夢境中騙取人類五官的「無面鬼」，一旦在夢中贈予，現實中的器官就會被徹底奪走。', c: '夢中被無面鬼騙走五官' }
+              { s: '男子買了一隻能實現任何願望的「許願猴爪」，他許願讓死去的妻子復活；當門外傳來敲門聲時，他卻用盡全力把門死死頂住。', b: '妻子復活後保留著車禍時的殘缺狀態且失去了理智，正在門外用頭瘋狂撞門想把他拖進棺材裡。', c: '妻子以車禍殘缺狀態復活敲門' }
             ],
             sc: [
               { s: '一名整容医生拥有“换脸”的禁忌巫术，他替无数富豪换上年轻面孔，但所有客户在一年后都会在镜子前活活抓烂自己的脸。', b: '巫术的代价是“原脸主人的怨念会每晚在镜中取代倒影”，客户每天照镜子看到的都是被夺脸者的腐烂面容。', c: '镜中倒影变成被夺脸者的怨灵' },
-              { s: '男子买了一只能实现任何愿望的“许愿猴爪”，他许愿让死去的妻子复活；当门外传来敲门声时，他却用尽全力把门死死顶住。', b: '妻子复活后保留着车祸时的残缺状态且失去了理智，正在门外用头疯狂撞门想把他拖进棺材里。', c: '妻子以车祸残缺状态复活敲门' },
-              { s: '一间蜡像馆的展品逼真到连毛孔都清晰可见，但馆长规定每晚闭馆后必须给蜡像喂食生肉，否则蜡像就会流出血泪。', b: '所有蜡像都是被黑魔法活生生封入蜡层的活人，他们意识清醒却无法动弹，只能靠生肉维持百年痛苦的生命。', c: '活人被黑魔法封入蜡像中' },
-              { s: '女孩在梦中总是梦见一个没有五官的男人向她求救，于是她好心在梦里把自己的眼睛和嘴巴画给了对方；第二天醒来，她的脸变成了一片空白。', b: '那个男人是专门在梦境中骗取人类五官的“无面鬼”，一旦在梦中赠予，现实中的器官就会被彻底夺走。', c: '梦中被无面鬼骗走五官' }
+              { s: '男子买了一只能实现任何愿望的“许愿猴爪”，他许愿让死去的妻子复活；当门外传来敲门声时，他却用尽全力把门死死顶住。', b: '妻子复活后保留着车祸时的残缺状态且失去了理智，正在门外用头疯狂撞门想把他拖进棺材里。', c: '妻子以车祸残缺状态复活敲门' }
             ],
             en: [
               { s: 'A plastic surgeon uses dark magic to graft youthful faces onto billionaires, yet every client claws their own face off a year later.', b: 'In every mirror, the clients saw the vengeful, decaying reflection of the stolen face’s original owner.', c: 'Reflections show the original victims' },
-              { s: 'A man wishes on a cursed talisman to bring his deceased wife back; when she knocks on the door, he barricades it in terror.', b: 'She returned exactly as she was after the fatal crash, furiously pounding to drag him back with her.', c: 'Returned in post-crash state' },
-              { s: 'A wax museum’s hyper-realistic figures must be fed raw meat every night after closing, or they weep blood.', b: 'The statues are living people trapped inside enchanted wax shells, kept agonizingly alive for centuries.', c: 'Living people trapped inside wax' },
-              { s: 'A girl dreams of a faceless man begging for help and kindly draws eyes and a mouth onto him; she wakes up with a blank face.', b: 'He was a dream-demon that steals real facial features whenever a dreamer willingly gifts them.', c: 'Faceless dream demon' }
+              { s: 'A man wishes on a cursed talisman to bring his deceased wife back; when she knocks on the door, he barricades it in terror.', b: 'She returned exactly as she was after the fatal crash, furiously pounding to drag him back with her.', c: 'Returned in post-crash state' }
             ]
           }
         }
       }
     };
 
-    const diffMultiplierMap = { bb: 1, easy: 2, medium: 3, hard: 4, extreme: 5, mystery: 6 };
+    const diffMultiplierMap = { classic: 1, hard: 2, bigHard: 3, extreme: 4, mystery: 5 };
 
-    // 根據 (broth, genre, difficulty, index 0..99, lang) 精準生成對應組合嘅 100 題獨特謎題
     function getSoupStory(broth, genre, difficulty, index, lang) {
       const key = `${broth}_${genre}`;
       const coreList = coreStories[key] || coreStories.clear_orthodox;
       const diffOffset = diffMultiplierMap[difficulty] || 1;
 
-      // 前幾題優先展示高精選故事（按難度檔位錯開索引，確保 36 種組合各有不同）
       const shiftedIdx = (index + (diffOffset - 1) * 7) % 100;
       if (shiftedIdx < coreList.length) {
         return coreList[shiftedIdx][lang];
       }
 
-      // 其餘索引透過「場景 × 奇案結構 × 難度反轉變奏」生成完整通順、絕不重複的 100 題
       const builder = soupBuilderData[broth][genre];
       const places = builder.places[lang];
       const events = builder.events[lang];
@@ -1399,7 +1232,7 @@
       setLanguage('tc');
       selectBroth('clear');
       selectGenre('orthodox');
-      selectDifficulty('bb');
+      selectDifficulty('classic');
     });
   </script>
 </body>
