@@ -1206,21 +1206,21 @@
       if (lang === 'tc') {
         return {
           title: `《奇案檔案 #${String(index + 1).padStart(2, '0')}》`,
-          surface: `在${place}，${ev.s}（線索變奏 ${variantNum}）`,
+          surface: `在${place}，${ev.s}
           bottom: `${ev.b} 當時身處${place}的特殊環境正好促成了這個關鍵反轉。`,
           clue: ev.c
         };
       } else if (lang === 'sc') {
         return {
           title: `《奇案档案 #${String(index + 1).padStart(2, '0')}》`,
-          surface: `在${place}，${ev.s}（线索变奏 ${variantNum}）`,
+          surface: `在${place}，${ev.s}
           bottom: `${ev.b} 当时身处${place}的特殊环境正好促成了这个关键反转。`,
           clue: ev.c
         };
       } else {
         return {
           title: `Case File #${String(index + 1).padStart(2, '0')}`,
-          surface: `At ${place}, ${ev.s.charAt(0).toLowerCase() + ev.s.slice(1)} (Twist #${variantNum})`,
+          surface: `At ${place}, ${ev.s.charAt(0).toLowerCase() + ev.s.slice(1)}
           bottom: `${ev.b} The unique setting at ${place} made this twist possible.`,
           clue: ev.c
         };
